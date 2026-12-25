@@ -9,8 +9,10 @@
   <title>Christmas For You</title>
   <link rel="icon" href="{{ url_for('static', filename='star.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/whispers.css') }}">
   <script type="importmap">{"imports":{"three": {{ url_for('static', filename='vendor/three.module.min.js') | tojson }} }}</script>
   <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/whispers.js') }}"></script>
 </head>
 <body>
   <main class="experience" id="experience">
@@ -57,6 +59,7 @@
     <p id="action-status" class="status" role="status" hidden></p>
     <noscript><style>#skip,#open-letter,.scene-info{display:none}.noscript{display:block!important}</style></noscript>
     <p class="fallback-note noscript" hidden>开启 JavaScript 后即可点亮这棵圣诞树。</p>
+    {% include 'whispers.html' %}
   </main>
 
   <dialog id="letter-dialog" aria-labelledby="letter-title">

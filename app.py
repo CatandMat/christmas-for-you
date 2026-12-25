@@ -3,8 +3,12 @@ from pathlib import Path
 
 from flask import Flask, render_template, url_for
 
+from whispers import install_whispers
+
 
 app = Flask(__name__)
+host = os.getenv("HOST", "127.0.0.1")
+install_whispers(app, local_preview=__name__ == "__main__" and host in {"127.0.0.1", "::1"})
 MUSIC_FILE = "music/christmas.mp3"
 
 
@@ -19,4 +23,4 @@ def index():
 
 
 if __name__ == "__main__":
-    app.run(host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "5000")))
+    app.run(host=host, port=int(os.getenv("PORT", "5000")))

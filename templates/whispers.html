@@ -1,0 +1,52 @@
+<button type="button" class="whisper-launch" id="whisper-launch" aria-label="打开我们的悄悄话" aria-haspopup="dialog" title="我们的悄悄话" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4.6-8.8 9.4-8.8 9.4S3.2 13.2 3.2 8.6C3.2 4.6 8.5 3 12 7c3.5-4 8.8-2.4 8.8 1.6Z"/></svg>
+</button>
+
+<dialog id="whisper-dialog" aria-labelledby="whisper-title" data-messages="{{ url_for('whispers.messages') }}" data-unlock="{{ url_for('whispers.unlock') }}" data-lock="{{ url_for('whispers.lock') }}">
+  <header class="whisper-heading">
+    <div class="whisper-seal" aria-hidden="true">♡</div>
+    <h2 id="whisper-title">我们的悄悄话</h2>
+    <button class="whisper-lock" id="whisper-lock" type="button" hidden>锁定</button>
+    <button class="icon-button whisper-close" id="whisper-close" type="button" aria-label="关闭留言板" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </header>
+
+  <form id="whisper-unlock" class="whisper-unlock" hidden>
+    <label for="whisper-key">输入你们的共享口令</label>
+    <div class="whisper-unlock-row">
+      <input id="whisper-key" name="key" type="password" autocomplete="current-password" maxlength="128" required>
+      <button type="submit" class="whisper-primary">解锁</button>
+    </div>
+  </form>
+
+  <div class="whisper-history" id="whisper-history" tabindex="0" role="region" aria-label="留言记录，最新在前" hidden>
+    <p class="whisper-empty" id="whisper-empty" hidden>给彼此留一句悄悄话吧。</p>
+    <ol class="whisper-list" id="whisper-list"></ol>
+    <button class="whisper-more text-button" id="whisper-more" type="button" hidden>查看更早的留言</button>
+  </div>
+
+  <form class="whisper-compose" id="whisper-compose" hidden>
+    <label class="sr-only" for="whisper-body">留言内容</label>
+    <textarea id="whisper-body" name="body" rows="2" placeholder="写下想对你说的话…" enterkeyhint="enter"></textarea>
+    <div class="whisper-preview" id="whisper-preview" hidden>
+      <img id="whisper-preview-image" alt="待发送的表情包">
+      <span id="whisper-file-name"></span>
+      <button class="text-button" id="whisper-remove" type="button">移除</button>
+    </div>
+    <div class="whisper-emoji" id="whisper-emoji" role="group" aria-label="常用表情" hidden></div>
+    <div class="whisper-actions">
+      <label class="sr-only" for="whisper-sender">留言身份</label>
+      <select id="whisper-sender" name="sender">
+        <option value="me">我</option>
+        <option value="baby">宝宝</option>
+      </select>
+      <button type="button" class="whisper-tool" id="whisper-emoji-toggle" aria-controls="whisper-emoji" aria-expanded="false">表情</button>
+      <input type="file" id="whisper-file" accept="image/png,image/jpeg,image/webp,image/gif,.png,.jpg,.jpeg,.webp,.gif" hidden>
+      <button type="button" class="whisper-tool" id="whisper-attach" aria-label="添加图片表情包">图片</button>
+      <button type="submit" class="whisper-primary" id="whisper-send" disabled>发送</button>
+    </div>
+  </form>
+  <p class="whisper-status" id="whisper-status" role="status"></p>
+  <button class="whisper-retry text-button" id="whisper-retry" type="button" hidden>重新连接</button>
+</dialog>
